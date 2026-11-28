@@ -9,6 +9,13 @@ from .cards import ACCUSE
 from .game import Action
 
 
+ARCHITECTURE_VERSION = 1
+
+
+class CheckpointCompatibilityError(ValueError):
+    """Checkpoint schema or architecture cannot be loaded without migration."""
+
+
 class ActorCritic(nn.Module):
     def __init__(self, hidden=96):
         super().__init__()
@@ -47,7 +54,8 @@ def save_checkpoint(path, model, metadata=None, optimizer=None):
     from pathlib import Path
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"format_version": 1, "hidden": model.hidden, "state_dict": model.state_dict(),
+    payload = {"format_version": 1, "architecture_version": ARCHITECTURE_VERSION,
+               "hidden": model.hidden, "state_dict": model.state_dict(),
                "metadata": metadata or {}}
     if optimizer is not None:
         payload["optimizer"] = optimizer.state_dict()
@@ -58,10 +66,40 @@ def save_checkpoint(path, model, metadata=None, optimizer=None):
 
 def load_checkpoint(path):
     payload = torch.load(path, map_location="cpu", weights_only=True)
-    if payload.get("format_version") != 1:
-        raise ValueError("Unsupported checkpoint format")
-    model = ActorCritic(payload["hidden"])
-    model.load_state_dict(payload["state_dict"])
+    if not isinstance(payload, dict) or payload.get("format_version") != 1:
+        raise CheckpointCompatibilityError("Unsupported checkpoint format; expected format_version=1")
+    version = payload.get("architecture_version", ARCHITECTURE_VERSION)
+    if type(version) is not int or version != ARCHITECTURE_VERSION:
+        raise CheckpointCompatibilityError(f"Unsupported checkpoint architecture_version={version!r}; "
+                                           f"expected {ARCHITECTURE_VERSION}")
+    hidden = payload.get("hidden")
+    if type(hidden) is not int or hidden < 1:
+        raise CheckpointCompatibilityError("Checkpoint architecture requires a positive integer hidden size")
+    state = payload.get("state_dict")
+    if not isinstance(state, dict):
+        raise CheckpointCompatibilityError("Checkpoint architecture is missing a state_dict mapping")
+    if "feature_residual.weight" not in state:
+        raise CheckpointCompatibilityError(
+            "Incompatible starter checkpoint architecture: feature_residual.weight is missing. "
+            "Use a current ActorCritic checkpoint such as models/cluedo_ppo.pt. "
+            "Automatic migration is disabled.")
+    # Versionless format-1 checkpoints are accepted only if their full schema
+    # matches. Loading never fills missing weights or rewrites the checkpoint.
+    with torch.random.fork_rng(devices=[]):
+        model = ActorCritic(hidden)
+    expected = model.state_dict()
+    missing = sorted(set(expected) - set(state))
+    unexpected = sorted(set(state) - set(expected))
+    shapes = [key for key in expected.keys() & state.keys()
+              if not isinstance(state[key], torch.Tensor) or state[key].shape != expected[key].shape]
+    if missing or unexpected or shapes:
+        raise CheckpointCompatibilityError(
+            f"Checkpoint architecture mismatch: missing={missing}, unexpected={unexpected}, "
+            f"invalid tensor shapes={sorted(shapes)}. Automatic migration is disabled.")
+    try:
+        model.load_state_dict(state)
+    except (RuntimeError, TypeError) as exc:
+        raise CheckpointCompatibilityError(f"Checkpoint architecture cannot be loaded: {exc}") from exc
     model.eval()
     return model, payload
 

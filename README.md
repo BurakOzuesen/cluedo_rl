@@ -128,3 +128,32 @@ action = agent.act(game.view(p), blocked_rooms=[15, 16])
 `Game` hakemdir ve tüm gizli durumu bilir. Ajanlara sadece değişmez `View` verilir; burada başkalarının elleri veya zarf bulunmaz. `step()` dönüşü ve `game.envelope` hakemin erişimidir; bunları doğrudan ajan girdisi yapmayın. `reveal` callback'i yalnızca cevaplayanın görünümünü ve yasal gösterim seçeneklerini alır. `accuse_after` callback'i soran kişinin güncel görünümünü alır, üç kart veya `None` döndürür. Bir soru ile ardından gelen suçlama aynı tur numarasına sahip iki olay oluşturabilir.
 
 Dosyalar: `game.py` kurallar, `belief.py` çıkarım/örnekleme, `agents.py` soru özellikleri ve rakipler, `policy.py` ağ, `training.py` PPO, `evaluation.py` ölçüm, `cli.py` terminal arayüzü. Gymnasium bağımlılığı gerekmez; eğitim, rakip turlarını yürüten doğrudan Python ortamını kullanır.
+
+## Eşleştirilmiş politika karşılaştırması (Phase 02)
+
+Yeni değerlendirme modülü mevcut PPO'yu, aynı mimarinin eğitilmemiş halini ve
+bilgi kazancı ajanını ortak başlangıç koşullarıyla karşılaştırır. Eğitim yapmaz.
+Eğitilmemiş ağın bilgi kazancı önceliği korunur; bu bir rastgele ajan değildir.
+
+```powershell
+python -B -m cluedo_rl.paired_evaluation --output reports/my_phase02_pilot.json
+```
+
+Varsayılan pilot: 3/4/6 oyuncu, bilgi kazancı rakipleri, tüm odalar veya tur başına
+3 erişilebilir oda, her koşulda 1 eşleştirilmiş oyun; üç politika için toplam
+18 oyun. `--games` her oyuncu/rakip/oda koşulundaki seed sayısıdır. Pilot koltuk
+dengelemeye veya üstünlük sonucu çıkarmaya yetmez. Her oyuncu sayısını ayrı
+değerlendirin; 3 oyuncuda exact, diğerlerinde MCMC kullanılır.
+
+JSON raporunda oyun/karar kayıtları, koltuk dağılımları, eşleştirilmiş galibiyet
+farkları, soru sonrası entropi değişimi (nat), kişisel tur sayısı, karar ve
+callback süreleri, model/kaynak SHA-256 değerleri bulunur. MCMC entropi değişimi
+yaklaşıktır ve negatif olabilir. Kazanmak için gereken kişisel tur ortalaması
+yalnız kazanılan oyunları kapsar. Mevcut çıktı dosyaları üzerine yazılmaz;
+tekrarlamak için yeni bir çıktı adı seçin.
+
+Daha geniş bir deneyde `--games` değerini oyuncu sayısının katı seçmek koltukları;
+oyuncu sayısının karesinin katı seçmek koltuk/başlangıç kombinasyonlarını dengeler.
+`--players`, `--opponents`, `--scenarios`, `--particles`, `--sweeps`, `--max-turns`,
+`--seed` ve `--baseline-seed` seçenekleri için `--help` kullanın. Geniş deneyler
+pilot sonrasında ayrıca planlanmalıdır. Eski `evaluate` komutu değişmemiştir.

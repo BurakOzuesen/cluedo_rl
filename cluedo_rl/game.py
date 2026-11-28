@@ -5,7 +5,10 @@ Eliminated players keep their cards and must still refute suggestions.
 """
 
 from dataclasses import dataclass, replace
+from copy import deepcopy
+from numbers import Integral
 from typing import Callable
+from uuid import uuid4
 import numpy as np
 
 from .cards import CATEGORIES, TRIPLES, triple_id
@@ -19,8 +22,16 @@ class Action:
     def __post_init__(self):
         if self.kind not in ("suggest", "accuse"):
             raise ValueError("Action must be suggest or accuse")
-        triple_id(self.cards)
-        object.__setattr__(self, "cards", tuple(int(c) for c in self.cards))
+        try:
+            cards = tuple(self.cards)
+        except TypeError as exc:
+            raise ValueError("Cards must contain three integer card IDs") from exc
+        if len(cards) != 3 or any(isinstance(c, (bool, np.bool_)) or not isinstance(c, Integral)
+                                  for c in cards):
+            raise ValueError("Cards must contain three integer card IDs")
+        cards = tuple(int(c) for c in cards)
+        triple_id(cards)
+        object.__setattr__(self, "cards", cards)
 
 
 @dataclass(frozen=True)
@@ -48,6 +59,9 @@ class View:
     events: tuple[Event, ...]
     done: bool
     winner: int | None
+    # Opaque session identity, independent of the deal and gameplay RNG.
+    # None preserves compatibility with manually constructed legacy Views.
+    game_id: str | None = None
 
 
 class Game:
@@ -57,6 +71,7 @@ class Game:
         if max_turns < 1:
             raise ValueError("max_turns must be positive")
         self.rng = np.random.default_rng(seed)
+        self.game_id = uuid4().hex
         self.n_players = n_players
         self.envelope = tuple(int(self.rng.choice(cat)) for cat in CATEGORIES)
         deck = [c for c in range(21) if c not in self.envelope]
@@ -79,7 +94,8 @@ class Game:
         events = tuple(e if e.actor == seat or e.responder == seat else replace(e, shown=None)
                        for e in self._events)
         return View(seat, self.n_players, self.hands[seat], tuple(map(len, self.hands)),
-                    tuple(self.active), self.current, self.turn, self.max_turns, events, self.done, self.winner)
+                    tuple(self.active), self.current, self.turn, self.max_turns, events, self.done, self.winner,
+                    self.game_id)
 
     def step(self, action: Action, reveal: Callable | None = None,
              accuse_after: Callable | None = None) -> Event:
@@ -87,7 +103,21 @@ class Game:
 
         accuse_after receives only the actor's updated View and returns a
         suspect/weapon/room tuple or None. Both events belong to the same turn.
+        Failures restore all game-owned state, including its RNG. External
+        state owned by callbacks is the callback author's responsibility.
         """
+        snapshot = deepcopy(self.__dict__)
+        rng = self.rng
+        try:
+            return self._step(action, reveal, accuse_after)
+        except BaseException:
+            rng.bit_generator.state = snapshot["rng"].bit_generator.state
+            snapshot["rng"] = rng
+            self.__dict__.clear()
+            self.__dict__.update(snapshot)
+            raise
+
+    def _step(self, action, reveal, accuse_after):
         if self.done:
             raise RuntimeError("Game is over")
         actor = self.current

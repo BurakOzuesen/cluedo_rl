@@ -5,8 +5,10 @@ user's hand and manually recorded observations, never an invented full deal.
 """
 
 from dataclasses import asdict, replace
+from copy import copy, deepcopy
 from pathlib import Path
 from threading import RLock
+from uuid import uuid4
 import json
 import math
 
@@ -53,7 +55,7 @@ class Companion:
         self.config = dict(players=n, seat=seat, hand=sorted(hand), hand_sizes=sizes,
                            names=[s.strip() for s in names], starting_player=starting)
         self.view = View(seat, n, tuple(sorted(hand)), tuple(sizes), (True,) * n,
-                         starting, 0, 10000, (), False, None)
+                         starting, 0, 10000, (), False, None, game_id=uuid4().hex)
         self.particles = particles
         self.rooms = list(CATEGORIES[2])
         self.room_rule = dict(mode="allow", selected=self.rooms.copy())
@@ -198,7 +200,7 @@ class Dashboard:
         seed = integer(data.get("seed", 7), "Tohum", 0, 2**31 - 1)
         viewer = integer(data.get("viewer", 0), "İzleyici", 0, n - 1)
         self.sim = Game(n, seed=seed, max_turns=150)
-        self.agents = [RLAgent(self.model, seed=seed + p + 100, particles=self.particles, sweeps=96) for p in range(n)]
+        self.agents = [RLAgent(self.model, seed=seed + p, particles=self.particles, sweeps=96) for p in range(n)]
         self.viewer = viewer
         self.seed = seed
         self.sim_rooms = [list(CATEGORIES[2]) for _ in range(n)]
@@ -218,11 +220,17 @@ class Dashboard:
             key = (mode, id(c), tuple(rooms))
         else:
             view = self.sim.view(self.viewer)
-            belief = self.agents[self.viewer].prepare(view)
             rooms = self.sim_rooms[self.viewer]
             names = [f"Oyuncu {p + 1}" for p in range(view.n_players)]
             key = ("sim", self.sim.turn, self.viewer, tuple(rooms))
         if key not in self.cache:
+            if mode != "assistant":
+                # Preview the next preparation on a detached belief. Inference
+                # shares only the read-only model, never a playing agent's RNG.
+                preview = copy(self.agents[self.viewer])
+                preview.belief = deepcopy(preview.belief)
+                preview.rng = deepcopy(preview.rng)
+                belief = preview.prepare(view)
             result = dict(mode=mode, initialized=True, view=asdict(view), names=names,
                           prediction=prediction(view, belief, self.model, rooms),
                           room_rule=self.companion.room_rule if mode == "assistant" else self.sim_room_rules[self.viewer])

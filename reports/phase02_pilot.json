@@ -1,0 +1,2975 @@
+{
+  "format": "cluedo-paired-evaluation-v1",
+  "config": {
+    "players": [
+      3,
+      4,
+      6
+    ],
+    "games": 1,
+    "opponents": [
+      "info"
+    ],
+    "scenarios": [
+      "all",
+      "rotating3"
+    ],
+    "seed": 910000,
+    "baseline_seed": 71,
+    "particles": 24,
+    "sweeps": 8,
+    "max_turns": 60
+  },
+  "variants": [
+    "ppo",
+    "untrained",
+    "info"
+  ],
+  "provenance": {
+    "created_at_utc": "2026-11-28T16:21:11.216833+00:00",
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "torch": "2.8.0+cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_threads": 1,
+    "device": "cpu",
+    "git_head": "5e033e5900a17f0e60c7d039347ea58054be06e6",
+    "git_branch": "fix/core-correctness",
+    "git_status": "M cluedo_rl/belief.py\n M cluedo_rl/dashboard.py\n M cluedo_rl/game.py\n M cluedo_rl/policy.py\n?? cluedo_rl/paired_evaluation.py\n?? tests/test_core_correctness.py\n?? tests/test_paired_evaluation.py",
+    "source_sha256": {
+      "cluedo_rl\\__init__.py": "19dd95a8a69c959178cb60da383bf84cf3180d1043b189833e58fb9c360d0d47",
+      "cluedo_rl\\__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "cluedo_rl\\agents.py": "63fb8362bd8df0a2fce154370860a44d87d0033319a0127654fc98ad0879f941",
+      "cluedo_rl\\belief.py": "3b294da0781db8a7d81e59dde2164c281346a0df0d650ea4c5432b0842bb675f",
+      "cluedo_rl\\cards.py": "8d59f619edc55bca310ff0914c9a7404a58498cd96ef949cf4f43e449aae17ac",
+      "cluedo_rl\\cli.py": "7a76228b1294d2febb1ba3fa739a7c91bf39f3d4465c8301dff55d540a4d33fc",
+      "cluedo_rl\\dashboard.py": "466d160d5375e7e97c37a43b7840cb09f9ed94c7a04f33bcad3d0062d1ef60e2",
+      "cluedo_rl\\evaluation.py": "40a0183d2b31d981fb77b445163207179949c19915f02c85f6bc1536a96e2675",
+      "cluedo_rl\\game.py": "51eadf8de8b5d8c0a556a6ce53de2b204f7f483cf4ac31278b343be8890bbdad",
+      "cluedo_rl\\paired_evaluation.py": "bf958946ae4ed5e5407400a432d7fb87f6dcd9d9e5b4742adea22724d992dbc1",
+      "cluedo_rl\\policy.py": "7c91417b68943fc8522042e0911e7ae6744ab9ec5657acc4bfe726b0d8ebea9c",
+      "cluedo_rl\\training.py": "83ef56dc7cdb3f7c68487eb13e671f4017645fe56f4f1d43a20801ce193e3dfc",
+      "cluedo_rl\\web_server.py": "492e46206262117788baacb845411443f359372423632a3e4a4546cc3823e5c9"
+    },
+    "checkpoint": "models/cluedo_ppo.pt",
+    "checkpoint_sha256": "b03032575b3e494c27791286044f4ffc864cf4fdecec148652e0febdd32183e8"
+  },
+  "protocol": {
+    "policy": "deterministic network argmax; existing info agent randomizes near ties",
+    "baseline": "fresh ActorCritic with zero policy residual and intact 32*IG prior",
+    "reveals": "repeat-preferred uniform, keyed by seed/turn/actor/responder",
+    "rooms": "same public global-turn/seat plan for every player and variant",
+    "information": "before minus after own-question posterior entropy in nats; signed",
+    "latency": "act plus after_suggestion CPU wall time, including belief work",
+    "caveat": "Pilot estimates; MCMC entropy may increase. Winning-turn means are conditional on wins."
+  },
+  "records": [
+    {
+      "case_id": "p3/info/all/0",
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1210000,
+      "subject_seed": 1210100,
+      "opponent_seeds": [
+        1210001,
+        1210002,
+        1210003
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "ppo",
+      "initial_deal_sha256": "b805671b890de2cd9873b6557c6ffcd7651b6e2d2d82118997359cf74a733e26",
+      "event_trace_sha256": "e554dcad4cfc30b992be37e6b7cf92c63abeb38751dcdd6a81f71a5f97f2b8f6",
+      "belief_mode": "exact",
+      "winner": 2,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 18,
+      "subject_decisions": 6,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 1.3321790402101223,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            3,
+            11,
+            16
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.21104790000026696,
+          "callback_seconds": 0.05381400000260328,
+          "entropy_before_nats": 4.787491742782045,
+          "entropy_after_nats": 4.438751622063254,
+          "information_delta_nats": 0.3487401207187908
+        },
+        {
+          "turn": 3,
+          "kind": "suggest",
+          "cards": [
+            3,
+            7,
+            18
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.09615850000045612,
+          "callback_seconds": 0.007532399999035988,
+          "entropy_before_nats": 4.438751622063254,
+          "entropy_after_nats": 4.0644947295844505,
+          "information_delta_nats": 0.37425689247880367
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.11899029999767663,
+          "callback_seconds": 0.0028587999986484647,
+          "entropy_before_nats": 4.1279641283861,
+          "entropy_after_nats": 3.8960667387617725,
+          "information_delta_nats": 0.23189738962432793
+        },
+        {
+          "turn": 9,
+          "kind": "suggest",
+          "cards": [
+            3,
+            10,
+            12
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.0833786000002874,
+          "callback_seconds": 0.0008349999989150092,
+          "entropy_before_nats": 3.954198697472513,
+          "entropy_after_nats": 3.689715355693413,
+          "information_delta_nats": 0.26448334177909993
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            3,
+            7,
+            15
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.0773475000023609,
+          "callback_seconds": 0.0010177000003750436,
+          "entropy_before_nats": 3.2698592355011735,
+          "entropy_after_nats": 2.631157996498932,
+          "information_delta_nats": 0.6387012390022417
+        },
+        {
+          "turn": 15,
+          "kind": "suggest",
+          "cards": [
+            3,
+            9,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07549590000053286,
+          "callback_seconds": 0.001723199999105418,
+          "entropy_before_nats": 1.9913464134109882,
+          "entropy_after_nats": 1.3321790402101223,
+          "information_delta_nats": 0.6591673732008658
+        }
+      ],
+      "seconds": 2.0822324999971897
+    },
+    {
+      "case_id": "p3/info/all/0",
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1210000,
+      "subject_seed": 1210100,
+      "opponent_seeds": [
+        1210001,
+        1210002,
+        1210003
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "untrained",
+      "initial_deal_sha256": "b805671b890de2cd9873b6557c6ffcd7651b6e2d2d82118997359cf74a733e26",
+      "event_trace_sha256": "ef9f8147d34307083ac54bc3691fb76b2e3491c72e5bad788739c0ebf03e8886",
+      "belief_mode": "exact",
+      "winner": 2,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 15,
+      "subject_decisions": 5,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 2.3244926013685423,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            3,
+            11,
+            16
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.18279039999833913,
+          "callback_seconds": 0.04527099999904749,
+          "entropy_before_nats": 4.787491742782045,
+          "entropy_after_nats": 4.438751622063254,
+          "information_delta_nats": 0.3487401207187908
+        },
+        {
+          "turn": 3,
+          "kind": "suggest",
+          "cards": [
+            1,
+            7,
+            12
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.10550900000089314,
+          "callback_seconds": 0.006066699999792036,
+          "entropy_before_nats": 4.438751622063254,
+          "entropy_after_nats": 4.0644947295844505,
+          "information_delta_nats": 0.37425689247880367
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.09896649999791407,
+          "callback_seconds": 0.0015625000014551915,
+          "entropy_before_nats": 4.1279641283861,
+          "entropy_after_nats": 3.8960667387617725,
+          "information_delta_nats": 0.23189738962432793
+        },
+        {
+          "turn": 9,
+          "kind": "suggest",
+          "cards": [
+            1,
+            11,
+            15
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.10134520000065095,
+          "callback_seconds": 0.001033200001984369,
+          "entropy_before_nats": 3.8773207264104137,
+          "entropy_after_nats": 3.345992815488148,
+          "information_delta_nats": 0.5313279109222657
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            5,
+            7,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07621610000205692,
+          "callback_seconds": 0.0008371999974770006,
+          "entropy_before_nats": 2.562301908968645,
+          "entropy_after_nats": 2.3244926013685423,
+          "information_delta_nats": 0.23780930760010266
+        }
+      ],
+      "seconds": 1.8143028000013146
+    },
+    {
+      "case_id": "p3/info/all/0",
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1210000,
+      "subject_seed": 1210100,
+      "opponent_seeds": [
+        1210001,
+        1210002,
+        1210003
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "info",
+      "initial_deal_sha256": "b805671b890de2cd9873b6557c6ffcd7651b6e2d2d82118997359cf74a733e26",
+      "event_trace_sha256": "ac4a40a7714c10f0694150515e5d1a6d921372bfc819400b2c3187219cb22c2b",
+      "belief_mode": "exact",
+      "winner": 0,
+      "win": true,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 19,
+      "subject_decisions": 7,
+      "subject_turns_to_win": 7,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            3,
+            11,
+            16
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.1477642999998352,
+          "callback_seconds": 0.040839499997673556,
+          "entropy_before_nats": 4.787491742782045,
+          "entropy_after_nats": 4.438751622063254,
+          "information_delta_nats": 0.3487401207187908
+        },
+        {
+          "turn": 3,
+          "kind": "suggest",
+          "cards": [
+            1,
+            7,
+            12
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.10029790000044159,
+          "callback_seconds": 0.005412400001659989,
+          "entropy_before_nats": 4.438751622063254,
+          "entropy_after_nats": 4.0644947295844505,
+          "information_delta_nats": 0.37425689247880367
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07449760000235983,
+          "callback_seconds": 0.00112250000165659,
+          "entropy_before_nats": 4.1279641283861,
+          "entropy_after_nats": 3.8960667387617725,
+          "information_delta_nats": 0.23189738962432793
+        },
+        {
+          "turn": 9,
+          "kind": "suggest",
+          "cards": [
+            1,
+            11,
+            15
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07917300000190153,
+          "callback_seconds": 0.0009532000003673602,
+          "entropy_before_nats": 3.8773207264104137,
+          "entropy_after_nats": 3.345992815488148,
+          "information_delta_nats": 0.5313279109222657
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            5,
+            7,
+            20
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.080512100001215,
+          "callback_seconds": 0.0013364000005822163,
+          "entropy_before_nats": 2.562301908968645,
+          "entropy_after_nats": 2.3244926013685423,
+          "information_delta_nats": 0.23780930760010266
+        },
+        {
+          "turn": 15,
+          "kind": "suggest",
+          "cards": [
+            0,
+            11,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.08626770000046236,
+          "callback_seconds": 0.0018033999986073468,
+          "entropy_before_nats": 1.3862943611198906,
+          "entropy_after_nats": 0.6931471805599453,
+          "information_delta_nats": 0.6931471805599453
+        },
+        {
+          "turn": 18,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07512130000031902,
+          "callback_seconds": 0.0013628000015160069,
+          "entropy_before_nats": 0.6931471805599453,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 0.6931471805599453
+        }
+      ],
+      "seconds": 1.917896800001472
+    },
+    {
+      "case_id": "p3/info/rotating3/0",
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1210000,
+      "subject_seed": 1210100,
+      "opponent_seeds": [
+        1210001,
+        1210002,
+        1210003
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "untrained",
+      "initial_deal_sha256": "b805671b890de2cd9873b6557c6ffcd7651b6e2d2d82118997359cf74a733e26",
+      "event_trace_sha256": "39c1baba0e142f990a1251c9d67b71592c2b70fcb08c6979c155dd48a81fed44",
+      "belief_mode": "exact",
+      "winner": 0,
+      "win": true,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 13,
+      "subject_decisions": 5,
+      "subject_turns_to_win": 5,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            3,
+            11,
+            16
+          ],
+          "allowed_rooms": [
+            16,
+            17,
+            18
+          ],
+          "decision_seconds": 0.15730530000291765,
+          "callback_seconds": 0.049820799998997245,
+          "entropy_before_nats": 4.787491742782045,
+          "entropy_after_nats": 4.438751622063254,
+          "information_delta_nats": 0.3487401207187908
+        },
+        {
+          "turn": 3,
+          "kind": "suggest",
+          "cards": [
+            2,
+            11,
+            18
+          ],
+          "allowed_rooms": [
+            17,
+            18,
+            19
+          ],
+          "decision_seconds": 0.08698390000063227,
+          "callback_seconds": 0.0018693000019993633,
+          "entropy_before_nats": 4.144815329896647,
+          "entropy_after_nats": 3.535050427897913,
+          "information_delta_nats": 0.6097649019987341
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            1,
+            11,
+            19
+          ],
+          "allowed_rooms": [
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.08122179999918444,
+          "callback_seconds": 0.0007242000028782059,
+          "entropy_before_nats": 2.2730128920360633,
+          "entropy_after_nats": 1.901512832983614,
+          "information_delta_nats": 0.3715000590524493
+        },
+        {
+          "turn": 9,
+          "kind": "suggest",
+          "cards": [
+            1,
+            7,
+            20
+          ],
+          "allowed_rooms": [
+            12,
+            19,
+            20
+          ],
+          "decision_seconds": 0.0729551000003994,
+          "callback_seconds": 0.0007432000020344276,
+          "entropy_before_nats": 1.901512832983614,
+          "entropy_after_nats": 1.4548671092662881,
+          "information_delta_nats": 0.4466457237173258
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            1,
+            11,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            20
+          ],
+          "decision_seconds": 0.09519369999907212,
+          "callback_seconds": 0.002422499997919658,
+          "entropy_before_nats": 1.5193826646423012,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 1.5193826646423012
+        }
+      ],
+      "seconds": 1.4431848999993235
+    },
+    {
+      "case_id": "p3/info/rotating3/0",
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1210000,
+      "subject_seed": 1210100,
+      "opponent_seeds": [
+        1210001,
+        1210002,
+        1210003
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "info",
+      "initial_deal_sha256": "b805671b890de2cd9873b6557c6ffcd7651b6e2d2d82118997359cf74a733e26",
+      "event_trace_sha256": "5b3c4a965d9099793b3bd47b1034af3876aa6414f42055160336bdbe9e081bd8",
+      "belief_mode": "exact",
+      "winner": 0,
+      "win": true,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 13,
+      "subject_decisions": 5,
+      "subject_turns_to_win": 5,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            3,
+            11,
+            16
+          ],
+          "allowed_rooms": [
+            16,
+            17,
+            18
+          ],
+          "decision_seconds": 0.16522529999929247,
+          "callback_seconds": 0.044297099997493206,
+          "entropy_before_nats": 4.787491742782045,
+          "entropy_after_nats": 4.438751622063254,
+          "information_delta_nats": 0.3487401207187908
+        },
+        {
+          "turn": 3,
+          "kind": "suggest",
+          "cards": [
+            2,
+            11,
+            18
+          ],
+          "allowed_rooms": [
+            17,
+            18,
+            19
+          ],
+          "decision_seconds": 0.07542670000111684,
+          "callback_seconds": 0.00177830000029644,
+          "entropy_before_nats": 4.144815329896647,
+          "entropy_after_nats": 3.535050427897913,
+          "information_delta_nats": 0.6097649019987341
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            2,
+            11,
+            19
+          ],
+          "allowed_rooms": [
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07761749999917811,
+          "callback_seconds": 0.0012113000011595432,
+          "entropy_before_nats": 2.2730128920360633,
+          "entropy_after_nats": 1.901512832983614,
+          "information_delta_nats": 0.3715000590524493
+        },
+        {
+          "turn": 9,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            20
+          ],
+          "allowed_rooms": [
+            12,
+            19,
+            20
+          ],
+          "decision_seconds": 0.0702287999993132,
+          "callback_seconds": 0.0007588000007672235,
+          "entropy_before_nats": 1.901512832983614,
+          "entropy_after_nats": 1.4548671092662881,
+          "information_delta_nats": 0.4466457237173258
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            2,
+            11,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            20
+          ],
+          "decision_seconds": 0.07901100000162842,
+          "callback_seconds": 0.0015182999995886348,
+          "entropy_before_nats": 1.5193826646423012,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 1.5193826646423012
+        }
+      ],
+      "seconds": 1.4584003000018129
+    },
+    {
+      "case_id": "p3/info/rotating3/0",
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1210000,
+      "subject_seed": 1210100,
+      "opponent_seeds": [
+        1210001,
+        1210002,
+        1210003
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "ppo",
+      "initial_deal_sha256": "b805671b890de2cd9873b6557c6ffcd7651b6e2d2d82118997359cf74a733e26",
+      "event_trace_sha256": "5b3c4a965d9099793b3bd47b1034af3876aa6414f42055160336bdbe9e081bd8",
+      "belief_mode": "exact",
+      "winner": 0,
+      "win": true,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 13,
+      "subject_decisions": 5,
+      "subject_turns_to_win": 5,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            3,
+            11,
+            16
+          ],
+          "allowed_rooms": [
+            16,
+            17,
+            18
+          ],
+          "decision_seconds": 0.1595175999973435,
+          "callback_seconds": 0.041139400000247406,
+          "entropy_before_nats": 4.787491742782045,
+          "entropy_after_nats": 4.438751622063254,
+          "information_delta_nats": 0.3487401207187908
+        },
+        {
+          "turn": 3,
+          "kind": "suggest",
+          "cards": [
+            2,
+            11,
+            18
+          ],
+          "allowed_rooms": [
+            17,
+            18,
+            19
+          ],
+          "decision_seconds": 0.09191449999707402,
+          "callback_seconds": 0.001971500001673121,
+          "entropy_before_nats": 4.144815329896647,
+          "entropy_after_nats": 3.535050427897913,
+          "information_delta_nats": 0.6097649019987341
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            2,
+            11,
+            19
+          ],
+          "allowed_rooms": [
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07178779999958351,
+          "callback_seconds": 0.0006524999989778735,
+          "entropy_before_nats": 2.2730128920360633,
+          "entropy_after_nats": 1.901512832983614,
+          "information_delta_nats": 0.3715000590524493
+        },
+        {
+          "turn": 9,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            20
+          ],
+          "allowed_rooms": [
+            12,
+            19,
+            20
+          ],
+          "decision_seconds": 0.07790249999743537,
+          "callback_seconds": 0.0007442000023729634,
+          "entropy_before_nats": 1.901512832983614,
+          "entropy_after_nats": 1.4548671092662881,
+          "information_delta_nats": 0.4466457237173258
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            2,
+            11,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            20
+          ],
+          "decision_seconds": 0.07946029999948223,
+          "callback_seconds": 0.0008422999999311287,
+          "entropy_before_nats": 1.5193826646423012,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 1.5193826646423012
+        }
+      ],
+      "seconds": 1.3816470999990997
+    },
+    {
+      "case_id": "p4/info/all/0",
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1310000,
+      "subject_seed": 1310100,
+      "opponent_seeds": [
+        1310001,
+        1310002,
+        1310003,
+        1310004
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "info",
+      "initial_deal_sha256": "cc43a0644a0c9179dbed883b673822f089ffe77efc7f8199f205ca9b0dc45f6e",
+      "event_trace_sha256": "985ec8b21b8f64c1073b18780f6f776f1d5abb62f0acbe0011ac17118ba4ca3a",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 2,
+      "subject_decisions": 1,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 1.8284657726734082,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.12070659999881173,
+          "callback_seconds": 0.0016357999993488193,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.8284657726734082,
+          "information_delta_nats": 1.1763012625345521
+        }
+      ],
+      "seconds": 0.24575689999983297
+    },
+    {
+      "case_id": "p4/info/all/0",
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1310000,
+      "subject_seed": 1310100,
+      "opponent_seeds": [
+        1310001,
+        1310002,
+        1310003,
+        1310004
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "ppo",
+      "initial_deal_sha256": "cc43a0644a0c9179dbed883b673822f089ffe77efc7f8199f205ca9b0dc45f6e",
+      "event_trace_sha256": "985ec8b21b8f64c1073b18780f6f776f1d5abb62f0acbe0011ac17118ba4ca3a",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 2,
+      "subject_decisions": 1,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 1.8284657726734082,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.11457919999884325,
+          "callback_seconds": 0.0016789999972388614,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.8284657726734082,
+          "information_delta_nats": 1.1763012625345521
+        }
+      ],
+      "seconds": 0.24171219999698224
+    },
+    {
+      "case_id": "p4/info/all/0",
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1310000,
+      "subject_seed": 1310100,
+      "opponent_seeds": [
+        1310001,
+        1310002,
+        1310003,
+        1310004
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "untrained",
+      "initial_deal_sha256": "cc43a0644a0c9179dbed883b673822f089ffe77efc7f8199f205ca9b0dc45f6e",
+      "event_trace_sha256": "985ec8b21b8f64c1073b18780f6f776f1d5abb62f0acbe0011ac17118ba4ca3a",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 2,
+      "subject_decisions": 1,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 1.8284657726734082,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.12588250000044354,
+          "callback_seconds": 0.0017164999990200158,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.8284657726734082,
+          "information_delta_nats": 1.1763012625345521
+        }
+      ],
+      "seconds": 0.2771571000012045
+    },
+    {
+      "case_id": "p4/info/rotating3/0",
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1310000,
+      "subject_seed": 1310100,
+      "opponent_seeds": [
+        1310001,
+        1310002,
+        1310003,
+        1310004
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "ppo",
+      "initial_deal_sha256": "cc43a0644a0c9179dbed883b673822f089ffe77efc7f8199f205ca9b0dc45f6e",
+      "event_trace_sha256": "985ec8b21b8f64c1073b18780f6f776f1d5abb62f0acbe0011ac17118ba4ca3a",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 2,
+      "subject_decisions": 1,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 1.8284657726734082,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            17,
+            18,
+            19
+          ],
+          "decision_seconds": 0.15190309999888996,
+          "callback_seconds": 0.0016883000025700312,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.8284657726734082,
+          "information_delta_nats": 1.1763012625345521
+        }
+      ],
+      "seconds": 0.3308114999999816
+    },
+    {
+      "case_id": "p4/info/rotating3/0",
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1310000,
+      "subject_seed": 1310100,
+      "opponent_seeds": [
+        1310001,
+        1310002,
+        1310003,
+        1310004
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "untrained",
+      "initial_deal_sha256": "cc43a0644a0c9179dbed883b673822f089ffe77efc7f8199f205ca9b0dc45f6e",
+      "event_trace_sha256": "985ec8b21b8f64c1073b18780f6f776f1d5abb62f0acbe0011ac17118ba4ca3a",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 2,
+      "subject_decisions": 1,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 1.8284657726734082,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            17,
+            18,
+            19
+          ],
+          "decision_seconds": 0.15784989999883692,
+          "callback_seconds": 0.001768999998603249,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.8284657726734082,
+          "information_delta_nats": 1.1763012625345521
+        }
+      ],
+      "seconds": 0.3260636000013619
+    },
+    {
+      "case_id": "p4/info/rotating3/0",
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1310000,
+      "subject_seed": 1310100,
+      "opponent_seeds": [
+        1310001,
+        1310002,
+        1310003,
+        1310004
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "info",
+      "initial_deal_sha256": "cc43a0644a0c9179dbed883b673822f089ffe77efc7f8199f205ca9b0dc45f6e",
+      "event_trace_sha256": "985ec8b21b8f64c1073b18780f6f776f1d5abb62f0acbe0011ac17118ba4ca3a",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 2,
+      "subject_decisions": 1,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 1.8284657726734082,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            17,
+            18,
+            19
+          ],
+          "decision_seconds": 0.139884100000927,
+          "callback_seconds": 0.0016462999992654659,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.8284657726734082,
+          "information_delta_nats": 1.1763012625345521
+        }
+      ],
+      "seconds": 0.2889997999991465
+    },
+    {
+      "case_id": "p6/info/all/0",
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1510000,
+      "subject_seed": 1510100,
+      "opponent_seeds": [
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "untrained",
+      "initial_deal_sha256": "e8f72304ba0a6be8e66186eaafa3e293094b207d29a83a12eaa20dd6f7470981",
+      "event_trace_sha256": "2685b31056de65dbcfcc91cc2e331038fb2a55da00c60132637d9b42232d7a0c",
+      "belief_mode": "mcmc",
+      "winner": 0,
+      "win": true,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 19,
+      "subject_decisions": 4,
+      "subject_turns_to_win": 4,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            8,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.15745519999836688,
+          "callback_seconds": 0.0019561999979487155,
+          "entropy_before_nats": 3.1780538303479453,
+          "entropy_after_nats": 1.929832049700449,
+          "information_delta_nats": 1.2482217806474962
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            4,
+            11,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.1593566000010469,
+          "callback_seconds": 0.0033491999965917785,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.9545182835673867,
+          "information_delta_nats": 1.0502487516405736
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            4,
+            7,
+            18
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.21125089999986812,
+          "callback_seconds": 0.009550599999784026,
+          "entropy_before_nats": 2.163765337763846,
+          "entropy_after_nats": 0.1732052067491771,
+          "information_delta_nats": 1.9905601310146688
+        },
+        {
+          "turn": 18,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.2363216999983706,
+          "callback_seconds": 0.009923699999490054,
+          "entropy_before_nats": 1.0114042647073518,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 1.0114042647073518
+        }
+      ],
+      "seconds": 3.779066999999486
+    },
+    {
+      "case_id": "p6/info/all/0",
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1510000,
+      "subject_seed": 1510100,
+      "opponent_seeds": [
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "info",
+      "initial_deal_sha256": "e8f72304ba0a6be8e66186eaafa3e293094b207d29a83a12eaa20dd6f7470981",
+      "event_trace_sha256": "8c4d8cbe237ad06e04ba8ceb972455cb6161f17b300ed6343250245c190933d7",
+      "belief_mode": "mcmc",
+      "winner": 0,
+      "win": true,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 19,
+      "subject_decisions": 4,
+      "subject_turns_to_win": 4,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            8,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.14380380000147852,
+          "callback_seconds": 0.0037011999993410427,
+          "entropy_before_nats": 3.1780538303479453,
+          "entropy_after_nats": 1.929832049700449,
+          "information_delta_nats": 1.2482217806474962
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            4,
+            11,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.25872159999926225,
+          "callback_seconds": 0.007872100002714433,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.9545182835673867,
+          "information_delta_nats": 1.0502487516405736
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            4,
+            7,
+            18
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.2535509999979695,
+          "callback_seconds": 0.008174599999620114,
+          "entropy_before_nats": 2.163765337763846,
+          "entropy_after_nats": 0.1732052067491771,
+          "information_delta_nats": 1.9905601310146688
+        },
+        {
+          "turn": 18,
+          "kind": "suggest",
+          "cards": [
+            4,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.35708860000158893,
+          "callback_seconds": 0.007418600001983577,
+          "entropy_before_nats": 1.0114042647073518,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 1.0114042647073518
+        }
+      ],
+      "seconds": 5.2893524000028265
+    },
+    {
+      "case_id": "p6/info/all/0",
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "index": 0,
+      "game_seed": 1510000,
+      "subject_seed": 1510100,
+      "opponent_seeds": [
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "ppo",
+      "initial_deal_sha256": "e8f72304ba0a6be8e66186eaafa3e293094b207d29a83a12eaa20dd6f7470981",
+      "event_trace_sha256": "5f84c4aaf0e173aa163f004fe21ad0cc94ad71cfddee51bee6526a9f9ad5d61a",
+      "belief_mode": "mcmc",
+      "winner": 0,
+      "win": true,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 19,
+      "subject_decisions": 4,
+      "subject_turns_to_win": 4,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            8,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.14507220000086818,
+          "callback_seconds": 0.0019429999993008096,
+          "entropy_before_nats": 3.1780538303479453,
+          "entropy_after_nats": 1.929832049700449,
+          "information_delta_nats": 1.2482217806474962
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            4,
+            11,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.18714960000215797,
+          "callback_seconds": 0.003911100000550505,
+          "entropy_before_nats": 3.0047670352079603,
+          "entropy_after_nats": 1.9545182835673867,
+          "information_delta_nats": 1.0502487516405736
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            4,
+            7,
+            14
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.23150949999762815,
+          "callback_seconds": 0.006356800000503426,
+          "entropy_before_nats": 2.163765337763846,
+          "entropy_after_nats": 1.6315016743728221,
+          "information_delta_nats": 0.5322636633910238
+        },
+        {
+          "turn": 18,
+          "kind": "suggest",
+          "cards": [
+            4,
+            7,
+            17
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "decision_seconds": 0.26434039999730885,
+          "callback_seconds": 0.010061499997391365,
+          "entropy_before_nats": 0.6896709283570267,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 0.6896709283570267
+        }
+      ],
+      "seconds": 4.2680672999995295
+    },
+    {
+      "case_id": "p6/info/rotating3/0",
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1510000,
+      "subject_seed": 1510100,
+      "opponent_seeds": [
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "info",
+      "initial_deal_sha256": "e8f72304ba0a6be8e66186eaafa3e293094b207d29a83a12eaa20dd6f7470981",
+      "event_trace_sha256": "c4bcc1c3c9872c2ad01f4931febe2081e2129dd3a5cf118762ff5d60f1f872ef",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 26,
+      "subject_decisions": 5,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            8,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            19,
+            20
+          ],
+          "decision_seconds": 0.12357049999991432,
+          "callback_seconds": 0.0018587000013212673,
+          "entropy_before_nats": 3.1780538303479453,
+          "entropy_after_nats": 1.929832049700449,
+          "information_delta_nats": 1.2482217806474962
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            1,
+            8,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            20
+          ],
+          "decision_seconds": 0.18551559999832534,
+          "callback_seconds": 0.004489700000704033,
+          "entropy_before_nats": 2.9252027641711082,
+          "entropy_after_nats": 1.5607104090414063,
+          "information_delta_nats": 1.364492355129702
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            4,
+            8,
+            14
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14
+          ],
+          "decision_seconds": 0.21013969999694382,
+          "callback_seconds": 0.004557899999781512,
+          "entropy_before_nats": 2.787876228087594,
+          "entropy_after_nats": 1.7812314884274005,
+          "information_delta_nats": 1.0066447396601934
+        },
+        {
+          "turn": 18,
+          "kind": "suggest",
+          "cards": [
+            2,
+            8,
+            13
+          ],
+          "allowed_rooms": [
+            13,
+            14,
+            15
+          ],
+          "decision_seconds": 0.09283549999963725,
+          "callback_seconds": 0.007559099998616148,
+          "entropy_before_nats": 0.3445982481028228,
+          "entropy_after_nats": 0.7214636866925115,
+          "information_delta_nats": -0.3768654385896887
+        },
+        {
+          "turn": 24,
+          "kind": "suggest",
+          "cards": [
+            4,
+            11,
+            14
+          ],
+          "allowed_rooms": [
+            14,
+            15,
+            16
+          ],
+          "decision_seconds": 0.30496080000011716,
+          "callback_seconds": 0.01121449999845936,
+          "entropy_before_nats": -0.0,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 0.0
+        }
+      ],
+      "seconds": 6.700684600000386
+    },
+    {
+      "case_id": "p6/info/rotating3/0",
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1510000,
+      "subject_seed": 1510100,
+      "opponent_seeds": [
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "ppo",
+      "initial_deal_sha256": "e8f72304ba0a6be8e66186eaafa3e293094b207d29a83a12eaa20dd6f7470981",
+      "event_trace_sha256": "18bc0d76c528f9cade050beef4faf6de5acb4462a774f147908a2f25dc2b2830",
+      "belief_mode": "mcmc",
+      "winner": 5,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 24,
+      "subject_decisions": 4,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": 0.7781325481710262,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            8,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            19,
+            20
+          ],
+          "decision_seconds": 0.1569612999992387,
+          "callback_seconds": 0.0027441000020189676,
+          "entropy_before_nats": 3.1780538303479453,
+          "entropy_after_nats": 1.929832049700449,
+          "information_delta_nats": 1.2482217806474962
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            1,
+            8,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            20
+          ],
+          "decision_seconds": 0.2200845000006666,
+          "callback_seconds": 0.0034391000008326955,
+          "entropy_before_nats": 2.9252027641711082,
+          "entropy_after_nats": 1.5607104090414063,
+          "information_delta_nats": 1.364492355129702
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            4,
+            8,
+            14
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14
+          ],
+          "decision_seconds": 0.26736650000020745,
+          "callback_seconds": 0.004849799999647075,
+          "entropy_before_nats": 2.787876228087594,
+          "entropy_after_nats": 1.7812314884274005,
+          "information_delta_nats": 1.0066447396601934
+        },
+        {
+          "turn": 18,
+          "kind": "suggest",
+          "cards": [
+            4,
+            7,
+            13
+          ],
+          "allowed_rooms": [
+            13,
+            14,
+            15
+          ],
+          "decision_seconds": 0.0919794000001275,
+          "callback_seconds": 0.006691700000374112,
+          "entropy_before_nats": 0.3445982481028228,
+          "entropy_after_nats": 0.7781325481710262,
+          "information_delta_nats": -0.43353430006820337
+        }
+      ],
+      "seconds": 6.267288399998506
+    },
+    {
+      "case_id": "p6/info/rotating3/0",
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "index": 0,
+      "game_seed": 1510000,
+      "subject_seed": 1510100,
+      "opponent_seeds": [
+        1510001,
+        1510002,
+        1510003,
+        1510004,
+        1510005,
+        1510006
+      ],
+      "seat": 0,
+      "starting_player": 0,
+      "variant": "untrained",
+      "initial_deal_sha256": "e8f72304ba0a6be8e66186eaafa3e293094b207d29a83a12eaa20dd6f7470981",
+      "event_trace_sha256": "9641ceab7d1a695dacdf8de7451b04c47e5d0068e60ccb22a85ca53e290de705",
+      "belief_mode": "mcmc",
+      "winner": 1,
+      "win": false,
+      "draw": false,
+      "time_limit_reached": false,
+      "wrong_accusations": 0,
+      "total_turns": 26,
+      "subject_decisions": 5,
+      "subject_turns_to_win": null,
+      "last_observed_entropy_nats": -0.0,
+      "decisions": [
+        {
+          "turn": 0,
+          "kind": "suggest",
+          "cards": [
+            0,
+            8,
+            19
+          ],
+          "allowed_rooms": [
+            12,
+            19,
+            20
+          ],
+          "decision_seconds": 0.15960400000039954,
+          "callback_seconds": 0.001896199999464443,
+          "entropy_before_nats": 3.1780538303479453,
+          "entropy_after_nats": 1.929832049700449,
+          "information_delta_nats": 1.2482217806474962
+        },
+        {
+          "turn": 6,
+          "kind": "suggest",
+          "cards": [
+            1,
+            8,
+            13
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            20
+          ],
+          "decision_seconds": 0.15896259999863105,
+          "callback_seconds": 0.004362100000435021,
+          "entropy_before_nats": 2.9252027641711082,
+          "entropy_after_nats": 1.5607104090414063,
+          "information_delta_nats": 1.364492355129702
+        },
+        {
+          "turn": 12,
+          "kind": "suggest",
+          "cards": [
+            4,
+            8,
+            14
+          ],
+          "allowed_rooms": [
+            12,
+            13,
+            14
+          ],
+          "decision_seconds": 0.19624860000112676,
+          "callback_seconds": 0.0056113999999070074,
+          "entropy_before_nats": 2.787876228087594,
+          "entropy_after_nats": 1.7812314884274005,
+          "information_delta_nats": 1.0066447396601934
+        },
+        {
+          "turn": 18,
+          "kind": "suggest",
+          "cards": [
+            2,
+            7,
+            13
+          ],
+          "allowed_rooms": [
+            13,
+            14,
+            15
+          ],
+          "decision_seconds": 0.08609240000077989,
+          "callback_seconds": 0.009494800000538817,
+          "entropy_before_nats": 0.3445982481028228,
+          "entropy_after_nats": 0.7214636866925115,
+          "information_delta_nats": -0.3768654385896887
+        },
+        {
+          "turn": 24,
+          "kind": "suggest",
+          "cards": [
+            0,
+            6,
+            15
+          ],
+          "allowed_rooms": [
+            14,
+            15,
+            16
+          ],
+          "decision_seconds": 0.31095920000007027,
+          "callback_seconds": 0.009677199999714503,
+          "entropy_before_nats": 0.2868359830561607,
+          "entropy_after_nats": -0.0,
+          "information_delta_nats": 0.2868359830561607
+        }
+      ],
+      "seconds": 6.354560299998411
+    }
+  ],
+  "summaries": [
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "info",
+      "belief_mode": "exact",
+      "games": 1,
+      "wins": 1,
+      "win_rate": 1.0,
+      "win_rate_95ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 19.0,
+      "mean_subject_decisions": 7.0,
+      "mean_subject_turns_to_win": 7.0,
+      "questions": 7,
+      "mean_question_information_delta_nats": 0.4443322832091688,
+      "mean_decision_seconds": 0.09949487142979965,
+      "p95_decision_seconds": 0.16373574999888654,
+      "seat_counts": [
+        1,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 1.917896800001472
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "ppo",
+      "belief_mode": "exact",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 18.0,
+      "mean_subject_decisions": 6.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 6,
+      "mean_question_information_delta_nats": 0.419541059467355,
+      "mean_decision_seconds": 0.12169996666671068,
+      "p95_decision_seconds": 0.22910870000123396,
+      "seat_counts": [
+        1,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 2.0822324999971897
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "untrained",
+      "belief_mode": "exact",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 15.0,
+      "mean_subject_decisions": 5.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 5,
+      "mean_question_information_delta_nats": 0.34480632426885816,
+      "mean_decision_seconds": 0.12391955999992206,
+      "p95_decision_seconds": 0.20476425999804632,
+      "seat_counts": [
+        1,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 1.8143028000013146
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "info",
+      "belief_mode": "exact",
+      "games": 1,
+      "wins": 1,
+      "win_rate": 1.0,
+      "win_rate_95ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 13.0,
+      "mean_subject_decisions": 5.0,
+      "mean_subject_turns_to_win": 5.0,
+      "questions": 5,
+      "mean_question_information_delta_nats": 0.6592066940259202,
+      "mean_decision_seconds": 0.10341461999996682,
+      "p95_decision_seconds": 0.18372377999767192,
+      "seat_counts": [
+        1,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 1.4584003000018129
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "ppo",
+      "belief_mode": "exact",
+      "games": 1,
+      "wins": 1,
+      "win_rate": 1.0,
+      "win_rate_95ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 13.0,
+      "mean_subject_decisions": 5.0,
+      "mean_subject_turns_to_win": 5.0,
+      "questions": 5,
+      "mean_question_information_delta_nats": 0.6592066940259202,
+      "mean_decision_seconds": 0.10518651999882422,
+      "p95_decision_seconds": 0.17930279999782212,
+      "seat_counts": [
+        1,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 1.3816470999990997
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "untrained",
+      "belief_mode": "exact",
+      "games": 1,
+      "wins": 1,
+      "win_rate": 1.0,
+      "win_rate_95ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 13.0,
+      "mean_subject_decisions": 5.0,
+      "mean_subject_turns_to_win": 5.0,
+      "questions": 5,
+      "mean_question_information_delta_nats": 0.6592066940259202,
+      "mean_decision_seconds": 0.10984796000120696,
+      "p95_decision_seconds": 0.18522412000093025,
+      "seat_counts": [
+        1,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 1.4431848999993235
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "info",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 2.0,
+      "mean_subject_decisions": 1.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 1,
+      "mean_question_information_delta_nats": 1.1763012625345521,
+      "mean_decision_seconds": 0.12234239999816054,
+      "p95_decision_seconds": 0.12234239999816054,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 0.24575689999983297
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "ppo",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 2.0,
+      "mean_subject_decisions": 1.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 1,
+      "mean_question_information_delta_nats": 1.1763012625345521,
+      "mean_decision_seconds": 0.11625819999608211,
+      "p95_decision_seconds": 0.11625819999608211,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 0.24171219999698224
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "untrained",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 2.0,
+      "mean_subject_decisions": 1.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 1,
+      "mean_question_information_delta_nats": 1.1763012625345521,
+      "mean_decision_seconds": 0.12759899999946356,
+      "p95_decision_seconds": 0.12759899999946356,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 0.2771571000012045
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "info",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 2.0,
+      "mean_subject_decisions": 1.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 1,
+      "mean_question_information_delta_nats": 1.1763012625345521,
+      "mean_decision_seconds": 0.14153040000019246,
+      "p95_decision_seconds": 0.14153040000019246,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 0.2889997999991465
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "ppo",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 2.0,
+      "mean_subject_decisions": 1.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 1,
+      "mean_question_information_delta_nats": 1.1763012625345521,
+      "mean_decision_seconds": 0.15359140000146,
+      "p95_decision_seconds": 0.15359140000146,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 0.3308114999999816
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "untrained",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 2.0,
+      "mean_subject_decisions": 1.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 1,
+      "mean_question_information_delta_nats": 1.1763012625345521,
+      "mean_decision_seconds": 0.15961889999744017,
+      "p95_decision_seconds": 0.15961889999744017,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 0.3260636000013619
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "info",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 1,
+      "win_rate": 1.0,
+      "win_rate_95ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 19.0,
+      "mean_subject_decisions": 4.0,
+      "mean_subject_turns_to_win": 4.0,
+      "questions": 4,
+      "mean_question_information_delta_nats": 1.3251087320025225,
+      "mean_decision_seconds": 0.2600828750009896,
+      "p95_decision_seconds": 0.3498201750033331,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 5.2893524000028265
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "ppo",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 1,
+      "win_rate": 1.0,
+      "win_rate_95ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 19.0,
+      "mean_subject_decisions": 4.0,
+      "mean_subject_turns_to_win": 4.0,
+      "questions": 4,
+      "mean_question_information_delta_nats": 0.8801012810090301,
+      "mean_decision_seconds": 0.21258602499892731,
+      "p95_decision_seconds": 0.2689215599952149,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 4.2680672999995295
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "variant": "untrained",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 1,
+      "win_rate": 1.0,
+      "win_rate_95ci": [
+        0.20654329147389294,
+        1.0
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 19.0,
+      "mean_subject_decisions": 4.0,
+      "mean_subject_turns_to_win": 4.0,
+      "questions": 4,
+      "mean_question_information_delta_nats": 1.3251087320025225,
+      "mean_decision_seconds": 0.19729102499786677,
+      "p95_decision_seconds": 0.24242881499812938,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 3.779066999999486
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "info",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 26.0,
+      "mean_subject_decisions": 5.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 5,
+      "mean_question_information_delta_nats": 0.6484986873695405,
+      "mean_decision_seconds": 0.18934039999876404,
+      "p95_decision_seconds": 0.29587975999820626,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 6.700684600000386
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "ppo",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 24.0,
+      "mean_subject_decisions": 4.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 4,
+      "mean_question_information_delta_nats": 0.7964561438422969,
+      "mean_decision_seconds": 0.18852910000077827,
+      "p95_decision_seconds": 0.2649123950001012,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 6.267288399998506
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "variant": "untrained",
+      "belief_mode": "mcmc",
+      "games": 1,
+      "wins": 0,
+      "win_rate": 0.0,
+      "win_rate_95ci": [
+        0.0,
+        0.7934567085261071
+      ],
+      "draws": 0,
+      "time_limits": 0,
+      "wrong_accusations": 0,
+      "mean_total_turns": 26.0,
+      "mean_subject_decisions": 5.0,
+      "mean_subject_turns_to_win": null,
+      "questions": 5,
+      "mean_question_information_delta_nats": 0.7058658839807727,
+      "mean_decision_seconds": 0.18858170000021346,
+      "p95_decision_seconds": 0.2968811200000345,
+      "seat_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "starting_player_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "seats_balanced": false,
+      "starters_balanced": false,
+      "seconds": 6.354560299998411
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "baseline": "untrained",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 0,
+      "neither_win": 1,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": null
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "all",
+      "baseline": "info",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 1,
+      "both_win": 0,
+      "neither_win": 0,
+      "win_rate_difference": -1.0,
+      "both_win_mean_subject_turn_difference": null
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "baseline": "untrained",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 1,
+      "neither_win": 0,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": 0.0
+    },
+    {
+      "players": 3,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "baseline": "info",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 1,
+      "neither_win": 0,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": 0.0
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "baseline": "untrained",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 0,
+      "neither_win": 1,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": null
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "all",
+      "baseline": "info",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 0,
+      "neither_win": 1,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": null
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "baseline": "untrained",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 0,
+      "neither_win": 1,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": null
+    },
+    {
+      "players": 4,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "baseline": "info",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 0,
+      "neither_win": 1,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": null
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "baseline": "untrained",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 1,
+      "neither_win": 0,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": 0.0
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "all",
+      "baseline": "info",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 1,
+      "neither_win": 0,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": 0.0
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "baseline": "untrained",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 0,
+      "neither_win": 1,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": null
+    },
+    {
+      "players": 6,
+      "opponent": "info",
+      "scenario": "rotating3",
+      "baseline": "info",
+      "pairs": 1,
+      "ppo_only_wins": 0,
+      "baseline_only_wins": 0,
+      "both_win": 0,
+      "neither_win": 1,
+      "win_rate_difference": 0.0,
+      "both_win_mean_subject_turn_difference": null
+    }
+  ]
+}

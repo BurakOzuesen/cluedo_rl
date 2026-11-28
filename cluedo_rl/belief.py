@@ -7,6 +7,7 @@ can be independently certified by bounded exhaustive constraint search.
 """
 
 from itertools import combinations
+from copy import deepcopy
 import numpy as np
 from .cards import CATEGORIES, TRIPLES, triple_id
 from .game import View
@@ -24,6 +25,9 @@ class Knowledge:
     def __init__(self, view: View):
         self.seat = view.seat
         self.n_players = view.n_players
+        self.game_id = view.game_id
+        self.hand = tuple(sorted(view.hand))
+        self.history = ()
         self.sizes = (3,) + view.hand_sizes
         self.domains = np.full(21, (1 << (view.n_players + 1)) - 1, dtype=np.int32)
         own = 1 << (view.seat + 1)
@@ -35,10 +39,26 @@ class Knowledge:
         self.update(view)
 
     def update(self, view: View):
+        self.validate_view(view)
+        before = deepcopy(self.__dict__)
+        try:
+            self._update(view)
+        except BaseException:
+            self.__dict__.clear()
+            self.__dict__.update(before)
+            raise
+
+    def validate_view(self, view: View):
         if view.seat != self.seat or view.n_players != self.n_players:
             raise ValueError("Knowledge belongs to another observer")
-        if len(view.events) < self.seen:
-            raise ValueError("Cannot reuse knowledge across games")
+        if view.game_id != self.game_id:
+            raise ValueError("Knowledge belongs to another game")
+        if tuple(sorted(view.hand)) != self.hand or (3,) + tuple(view.hand_sizes) != self.sizes:
+            raise ValueError("Knowledge belongs to another hand or deal")
+        if len(view.events) < self.seen or tuple(view.events[:self.seen]) != self.history:
+            raise ValueError("History must extend the previously observed history")
+
+    def _update(self, view):
         for e in view.events[self.seen:]:
             if e.kind == "suggest":
                 for p in e.passed:
@@ -61,6 +81,7 @@ class Knowledge:
         self.seen = len(view.events)
         self.domains = self.propagate(self.domains)
         self.version += int(changed)
+        self.history = tuple(view.events)
 
     def propagate(self, domains):
         d = domains.copy()
@@ -191,8 +212,22 @@ class Belief:
         return np.concatenate(chunks)
 
     def update(self, view):
+        # Validate identity and the entire known prefix before the fast path.
+        self.knowledge.validate_view(view)
         if self.last_events == len(view.events):
             return
+        before = self.__dict__.copy()
+        before["knowledge"] = deepcopy(self.knowledge)
+        rng_state = deepcopy(self.rng.bit_generator.state)
+        try:
+            self._update(view)
+        except BaseException:
+            self.rng.bit_generator.state = rng_state
+            self.__dict__.clear()
+            self.__dict__.update(before)
+            raise
+
+    def _update(self, view):
         self.knowledge.update(view)
         if self.exact_worlds is not None:
             self.exact_worlds = self.exact_worlds[self.knowledge.valid(self.exact_worlds)]
