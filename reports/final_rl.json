@@ -1,0 +1,76 @@
+{
+  "seed": 100000,
+  "players": 3,
+  "particles": 64,
+  "sweeps": 32,
+  "max_turns": 100,
+  "reports": [
+    {
+      "subject": "rl",
+      "opponent": "random",
+      "games": 24,
+      "wins": 21,
+      "win_rate": 0.875,
+      "win_rate_95ci": [
+        0.6899571185214243,
+        0.9565574496068442
+      ],
+      "draws": 0,
+      "wrong_accusations": 0,
+      "wins_by_seat": [
+        8,
+        7,
+        6
+      ],
+      "mean_turns": 16.041666666666668,
+      "mean_winning_turns": 16.666666666666668,
+      "mean_last_observed_belief_entropy": 0.3319492092428218,
+      "seconds": 31.25
+    },
+    {
+      "subject": "rl",
+      "opponent": "logical",
+      "games": 24,
+      "wins": 8,
+      "win_rate": 0.3333333333333333,
+      "win_rate_95ci": [
+        0.17971978688379642,
+        0.5329404050591954
+      ],
+      "draws": 0,
+      "wrong_accusations": 0,
+      "wins_by_seat": [
+        4,
+        1,
+        3
+      ],
+      "mean_turns": 14.25,
+      "mean_winning_turns": 15.0,
+      "mean_last_observed_belief_entropy": 1.1693036016526532,
+      "seconds": 29.42
+    },
+    {
+      "subject": "rl",
+      "opponent": "info",
+      "games": 24,
+      "wins": 8,
+      "win_rate": 0.3333333333333333,
+      "win_rate_95ci": [
+        0.17971978688379642,
+        0.5329404050591954
+      ],
+      "draws": 0,
+      "wrong_accusations": 0,
+      "wins_by_seat": [
+        2,
+        3,
+        3
+      ],
+      "mean_turns": 11.791666666666666,
+      "mean_winning_turns": 10.375,
+      "mean_last_observed_belief_entropy": 1.538563708595767,
+      "seconds": 51.91
+    }
+  ],
+  "checkpoint": "models/cluedo_ppo.pt"
+}

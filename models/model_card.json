@@ -1,0 +1,60 @@
+{
+  "model": "models\\cluedo_ppo.pt",
+  "sha256": "b03032575b3e494c27791286044f4ffc864cf4fdecec148652e0febdd32183e8",
+  "source_checkpoint": "runs/exact_ppo/latest.pt",
+  "trained_episodes": 256,
+  "train_config": {
+    "episodes": 256,
+    "rollout_episodes": 16,
+    "players": 3,
+    "max_turns": 100,
+    "particles": 96,
+    "sweeps": 48,
+    "seed": 42,
+    "learning_rate": 0.001,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "entropy_coef": 0.015,
+    "epochs": 8,
+    "batch_size": 128,
+    "shaping": 0.2,
+    "output": "runs/exact_ppo",
+    "resume": null
+  },
+  "selection": {
+    "criterion": "validation win rate; later candidate breaks ties",
+    "validation_seed": 250000,
+    "selected_report": "reports/validation_exact_final.json",
+    "candidates": [
+      {
+        "report": "reports/validation_mcmc.json",
+        "checkpoint": "runs/ppo/latest.pt",
+        "win_rate": 0.125
+      },
+      {
+        "report": "reports/validation_exact_mid.json",
+        "checkpoint": "runs/candidates/exact_mid.pt",
+        "win_rate": 0.25
+      },
+      {
+        "report": "reports/validation_exact_final.json",
+        "checkpoint": "runs/exact_ppo/latest.pt",
+        "win_rate": 0.3333333333333333
+      }
+    ]
+  },
+  "runtime": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "torch": "2.8.0+cpu"
+  },
+  "limitations": [
+    "Initial trained policy, no claim of optimality or superiority over information gain",
+    "Training and reported RL benchmark use three players",
+    "RL chooses questions; automatic accusations require a logical proof",
+    "Three-player probabilities uniformly count logically feasible deals, not opponent behavior likelihoods",
+    "4-6 player beliefs and all question information-gain scores are approximate",
+    "Shipped checkpoint contains weights; training-run latest.pt also contains optimizer state"
+  ]
+}

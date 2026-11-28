@@ -1,0 +1,76 @@
+{
+  "seed": 100000,
+  "players": 3,
+  "particles": 64,
+  "sweeps": 32,
+  "max_turns": 100,
+  "reports": [
+    {
+      "subject": "info",
+      "opponent": "random",
+      "games": 24,
+      "wins": 21,
+      "win_rate": 0.875,
+      "win_rate_95ci": [
+        0.6899571185214243,
+        0.9565574496068442
+      ],
+      "draws": 0,
+      "wrong_accusations": 0,
+      "wins_by_seat": [
+        8,
+        7,
+        6
+      ],
+      "mean_turns": 16.541666666666668,
+      "mean_winning_turns": 17.238095238095237,
+      "seconds": 22.0,
+      "mean_last_observed_belief_entropy": 0.31505482973831495
+    },
+    {
+      "subject": "info",
+      "opponent": "logical",
+      "games": 24,
+      "wins": 11,
+      "win_rate": 0.4583333333333333,
+      "win_rate_95ci": [
+        0.2789105835168143,
+        0.6492544644689336
+      ],
+      "draws": 0,
+      "wrong_accusations": 0,
+      "wins_by_seat": [
+        4,
+        3,
+        4
+      ],
+      "mean_turns": 14.333333333333334,
+      "mean_winning_turns": 14.181818181818182,
+      "seconds": 21.58,
+      "mean_last_observed_belief_entropy": 0.8895993966207649
+    },
+    {
+      "subject": "info",
+      "opponent": "info",
+      "games": 24,
+      "wins": 7,
+      "win_rate": 0.2916666666666667,
+      "win_rate_95ci": [
+        0.14914460334164278,
+        0.49168063658709704
+      ],
+      "draws": 0,
+      "wrong_accusations": 0,
+      "wins_by_seat": [
+        2,
+        2,
+        3
+      ],
+      "mean_turns": 12.0,
+      "mean_winning_turns": 10.571428571428571,
+      "seconds": 43.72,
+      "mean_last_observed_belief_entropy": 1.5463458516667605
+    }
+  ],
+  "checkpoint": null
+}

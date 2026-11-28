@@ -1,0 +1,32 @@
+{
+  "seed": 250000,
+  "players": 3,
+  "particles": 64,
+  "sweeps": 32,
+  "max_turns": 100,
+  "reports": [
+    {
+      "subject": "rl",
+      "opponent": "info",
+      "games": 24,
+      "wins": 3,
+      "win_rate": 0.125,
+      "win_rate_95ci": [
+        0.04344255039315584,
+        0.3100428814785757
+      ],
+      "draws": 0,
+      "wrong_accusations": 0,
+      "wins_by_seat": [
+        2,
+        1,
+        0
+      ],
+      "mean_turns": 12.666666666666666,
+      "mean_winning_turns": 14.0,
+      "mean_last_observed_belief_entropy": 2.137755003162989,
+      "seconds": 74.77
+    }
+  ],
+  "checkpoint": "runs/ppo/latest.pt"
+}
